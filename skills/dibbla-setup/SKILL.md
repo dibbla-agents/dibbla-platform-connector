@@ -8,7 +8,7 @@ This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
 source-version: 1.0.0
-source-digest: sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9
+source-digest: sha256:03efd86a0d7196ddb42bc8c866c48ab94dfd4fc8ff0fd2a599114177df4b7355
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 # Setting up the Dibbla connector

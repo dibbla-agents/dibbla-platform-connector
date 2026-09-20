@@ -3,7 +3,7 @@ This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
 source-version: 1.0.0
-source-digest: sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9
+source-digest: sha256:03efd86a0d7196ddb42bc8c866c48ab94dfd4fc8ff0fd2a599114177df4b7355
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -30,9 +30,10 @@ Exclude build output and dependencies from what you send — `node_modules`, a
 count against the bounds below, and sending them is the most common reason a
 first publish is refused for size.
 
-## The three sources, and which one you have
+## The four sources, and which one you have
 
-`platform_deployment_start` takes exactly one of `files`, `archive` or `source`.
+`platform_deployment_start` takes exactly one of `files`, `archive`, `source` or
+`release`.
 
 **`files` — the tree in the call itself.** `[{file, data, encoding}]`. This is
 the path that works with no shell, no filesystem and no git: you wrote the code
@@ -133,11 +134,27 @@ remote:
   you can never decide your own, and an agent-authored proposal always needs an
   owner or admin other than its author. A refusal names the reason.
 
+**`release` — an image the application already has.** Nothing is built. The
+platform keeps one immutable image per past deploy; `platform_deployments
+view=releases` lists them with their `dep_…` ids, which one runs and whether
+retention has swept one. `release=previous` rolls back to the newest release
+that is not running, `release=<dep_id>` to a named one. The rollout is a
+rolling update of about a minute, the answer is the rolled-back release rather
+than an operation, and env, resources, port and the login gate stay as the
+application has them — send nothing but `alias`, `release` and
+`idempotency_key`. This is the way back when a deploy went wrong, and it works
+while the build service or the registry's writes are down. If the application's
+deployment is missing (a force deploy removed it and the build failed), the
+call recreates it from the image with the configuration the platform saved. A
+swept release is refused as not found, naming the list; a multi-service or
+stateful application is refused — deploy its earlier source instead.
+
 ## After it is live
 
 - `platform_deployments` — the history, newest first; each deployment is an
   immutable revision and one is marked current. `view=logs` reads the current
-  deployment's logs.
+  deployment's logs. `view=releases` lists the images the platform can roll the
+  application back to — see `release` above.
 - `platform_app_logs` — a bounded window of the running application's logs.
 - `platform_app_checks` and `platform_app_run kind=checks` — the application's
   own checks. A failing check is a **result**, not an error.
@@ -145,6 +162,47 @@ remote:
   `replicas`, `cpu`, `memory` within the plan. The app restarts to pick the
   change up. Secret values, ports, login policy and OAuth scopes are not
   changeable here, and a variable whose name or value looks like a credential is
-  refused; those belong in `platform_secret_write`.
+  refused; a credential the person holds goes in through `platform_secret_write
+  action=request` — the person enters it on a Dibbla page, never in the chat
+  (`reference/data.md`).
 - `platform_app_restart` — a rolling restart, everything or one service. Nothing
   is deleted and no configuration changes.
+
+## The customer's own domain
+
+"Put it on www.example.com", "connect my domain": a custom domain is a property
+of the application, so it lives on the apps tools and has no tool of its own.
+
+1. **Connect:** `platform_app_config_update alias=… domain_add=www.example.com`
+   (with an `idempotency_key`). The answer carries the **one DNS record** the
+   customer creates at their registrar — Type `CNAME`, Host `www`, Target
+   `cname.dibbla.com` — plus the full record line. Relay it verbatim; registrars
+   differ in whether they want the label or the full name.
+2. **The bare domain.** Recommend `www.<domain>`. Most registrars (One.com,
+   Loopia, GoDaddy, Namecheap) cannot put a CNAME on `example.com`; the advice —
+   repeated in the answer — is to connect `www` and set up an HTTP redirect from
+   the bare domain to www at the registrar. An apex hostname is accepted and
+   flagged `is_apex`.
+3. **The customer creates the record.** Nothing here talks to a registrar.
+4. **Verify:** `platform_apps alias=… view=domains hostname=www.example.com`
+   reads the live status from the edge and answers with a one-line verdict:
+   *waiting for DNS* (the CNAME is not visible yet — minutes, occasionally up to
+   an hour; ask again rather than re-adding), *issuing certificate* (DNS is
+   right, a minute or two more), *active — serving with a valid certificate*,
+   or *error (…)* with the provider's reason. Omit `hostname` for every domain
+   of the application. Every read refreshes; there is no separate verify.
+5. **Disconnect:** `domain_remove=www.example.com`. The application stops
+   answering on the hostname; the customer's DNS record is untouched. The
+   hostname is **parked**, not deleted: as long as the CNAME still points at
+   the platform, visitors see Dibbla's "This site isn't connected" page rather
+   than an error from the edge, and `view=domains` shows it with status
+   `disconnected`. `domain_add` of the same hostname (to this or another of
+   the organization's applications) connects it again at once, without a new
+   certificate. The platform releases a parked hostname when the CNAME no
+   longer points here, or 30 days after disconnecting — whichever comes
+   first. Tell the customer to remove the CNAME when they are done with it.
+
+The application keeps `https://<alias>.dibbla.com` alongside the custom hostname;
+login and sessions work on both. A hostname already connected to an application
+anywhere — this organization or another — is `CONFLICT`, and the answer never
+says whose. `NOT_CONFIGURED` means the installation has custom domains off.

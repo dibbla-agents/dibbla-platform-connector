@@ -40,7 +40,7 @@
   "metadata": {
     "source": "app-hosting-service/mcp-server/skillset/dibbla-platform",
     "sourceVersion": "1.0.0",
-    "sourceDigest": "sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9",
+    "sourceDigest": "sha256:03efd86a0d7196ddb42bc8c866c48ab94dfd4fc8ff0fd2a599114177df4b7355",
     "generator": "app-hosting-service/mcp-server/connectorpkg"
   }
 }
