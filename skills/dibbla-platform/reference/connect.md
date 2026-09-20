@@ -3,7 +3,7 @@ This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
 source-version: 1.0.0
-source-digest: sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9
+source-digest: sha256:03efd86a0d7196ddb42bc8c866c48ab94dfd4fc8ff0fd2a599114177df4b7355
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -108,7 +108,8 @@ it. There is no tool, parameter or header that reaches another one.
 | `platform:operations:cancel` | narrow-write, off by default | `platform_operation_cancel` |
 | `platform:workflows:delete` | destructive, off by default | `platform_destructive_execute` |
 | `platform:feedback:write` | write, off by default | `platform_feedback` |
-| `platform:tools:execute` | narrow-write, off by default | every tool on the `/platform/tools` mount — the functions the organization has exposed, listed with `platform:workflows:read` |
+| `platform:workflows:read` (again) | read, on by default | `platform_tools` — the functions the organization has exposed as tools: `action=list`, `action=invoke` and `action=invocations`. Listing and calling follow this one scope: exposure is the authorization, re-checked by the workflow engine on every call and recorded per call. `platform:tools:execute` is reserved and never granted. |
+| `platform:tools:manage` | write, off by default | `platform_tools` `action=expose` and `action=unexpose` — and only for an owner or admin. The scope alone shows neither action; see `reference/tools.md`. |
 
 `platform_workflow_validate` and `platform_destructive_plan` come with the read
 side of their family: validating a draft saves nothing, and planning a deletion

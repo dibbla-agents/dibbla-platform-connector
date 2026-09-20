@@ -3,7 +3,7 @@ This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
 source-version: 1.0.0
-source-digest: sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9
+source-digest: sha256:03efd86a0d7196ddb42bc8c866c48ab94dfd4fc8ff0fd2a599114177df4b7355
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -50,7 +50,9 @@ points at the place in the definition. Check a draft without saving it with
 `platform_workflow_validate`, which runs exactly the same validation.
 
 Reference credentials and data sources **by name**. A definition that carries a
-credential value is refused.
+credential value is refused. A credential a step needs that Dibbla does not hold
+yet goes in through `platform_secret_write action=request` — the person enters
+it on a Dibbla page, never in the chat (`reference/data.md`).
 
 Every apply leaves a revision behind, holding the workflow as it was *before*
 that apply. To roll back, call `platform_workflow_apply` with `revision` instead

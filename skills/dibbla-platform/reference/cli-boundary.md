@@ -3,7 +3,7 @@ This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
 source-version: 1.0.0
-source-digest: sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9
+source-digest: sha256:03efd86a0d7196ddb42bc8c866c48ab94dfd4fc8ff0fd2a599114177df4b7355
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -31,9 +31,9 @@ nothing remote can reach that.
 | Scaffolding a project from a template onto disk | It writes files into a directory and reads what is already there to avoid clobbering it. Nothing remote can write a file on somebody's machine |
 | Running a task pipeline | It executes commands on the caller's machine |
 | Dumping a database to a file | It streams through the caller's own PostgreSQL client into a file on their disk. Both ends are local |
-| Bulk-loading secrets from a `.env` file | It walks a file on the caller's disk. Setting the same secrets one at a time is exposed here |
+| Bulk-loading secrets from a `.env` file, or setting one from the terminal | It reads credential material on the caller's machine. The connector never takes a value; the person enters each secret on a Dibbla page through `platform_secret_write action=request`. Do not suggest the CLI, a `.env` upload or a pasted value as a shortcut for the same key |
 | Validating a manifest with no network | The offline walk reads a local file. The server-side equivalent — the deploy path's real parse, resolution and quota rules — is `platform_deployment_preflight`, and it is the stricter of the two |
-| Printing a secret value, a bucket key or a database connection string | It hands credential material to a terminal. Keeping credential material out of a model's context is a platform invariant, so this half of each family has no remote form even though listing and setting do |
+| Printing a secret value, a bucket key or a database connection string | It hands credential material to a terminal. Keeping credential material out of a model's context is a platform invariant, so this half of each family has no remote form even though listing does |
 | Signing in, switching CLI context or organization, updating the binary, writing an MCP client's config | All local state on that machine. Remotely, the connector URL selects the installation and the OAuth grant selects the user and organization — a model-chosen context or organization switch is refused by design |
 | Pointing a local AI assistant at Dibbla's AI gateway | It prints environment settings for the caller's own process and diagnoses their network path. A remote answer would describe our machine instead |
 | An operator's orphan-resource sweep | It is gated by a platform-operator marker that lives outside the grant model entirely. No scope carries it, and inventing one would put operator authority inside a customer's consent screen |
