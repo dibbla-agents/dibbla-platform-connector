@@ -1,6 +1,6 @@
 {
   "name": "dibbla",
-  "version": "1.3.21",
+  "version": "1.3.22",
   "description": "Deploy and operate applications on Dibbla: read the running source, patch it, deploy, follow the operation, and manage databases, storage, secrets and workflows.",
   "author": {
     "name": "Dibbla",
