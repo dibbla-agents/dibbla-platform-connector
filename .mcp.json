@@ -1,14 +1,20 @@
 {
   "mcpServers": {
     "dibbla": {
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "authorizationUrl": "https://auth.dibbla.com/oauth/authorize",
+            "client": {
+              "mode": "cimd"
+            },
+            "tokenUrl": "https://auth.dibbla.com/oauth/token",
+            "type": "oauth"
+          }
+        }
+      },
       "type": "http",
-      "url": "https://mcp.dibbla.com/platform"
+      "url": "https://mcp.dibbla.com/platform/listed"
     }
-  },
-  "metadata": {
-    "source": "app-hosting-service/mcp-server/skillset/dibbla-platform",
-    "sourceVersion": "1.0.0",
-    "sourceDigest": "sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9",
-    "generator": "app-hosting-service/mcp-server/connectorpkg"
   }
 }

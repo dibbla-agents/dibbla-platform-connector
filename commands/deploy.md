@@ -1,4 +1,5 @@
 ---
+name: deploy
 description: Deploy a change to a Dibbla application and follow it until it is live
 argument-hint: "[app alias] [what to change]"
 ---
@@ -7,8 +8,8 @@ argument-hint: "[app alias] [what to change]"
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.0.0
-source-digest: sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9
+source-version: 1.3.18
+source-digest: sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 Deploy to Dibbla: $ARGUMENTS
@@ -19,7 +20,7 @@ no local copy is involved.
 1. **Find the app.** `platform_apps` with no alias lists them; with an alias it
    answers status, URL, resources and each service. If the person did not name
    one and there is more than one, ask which.
-2. **Read what is actually running.** `platform_files` — `action=glob` for paths,
+2. **Read what is actually running.** `platform_files_read` — `action=glob` for paths,
    `action=grep` to find the place, `action=read` for a numbered window of one
    file. These answer the deployed revision, not a branch and not a local copy.
    Note the revision the answer reports.
@@ -30,12 +31,12 @@ no local copy is involved.
    you worked refuses your patch instead of silently overwriting it. A first
    publish is the same call with `mode=replace` and the whole tree, which needs a
    Dockerfile at the root of what you send, or a `dibbla.yaml` naming services
-   that each have one.
-4. **Show it immediately.** `platform_app_card` with the alias and the
-   `operation_id` the deploy just answered — before you start polling, and without
-   being asked. The card keeps itself up to date until the app is live on the
-   surfaces that draw it, and arrives as ordinary text on the ones that do not.
-   Call it either way; you cannot see which kind of surface you are on.
+   that each have one — and, at the root, a `REVIEW.md` (the pre-deploy
+   guardrails report) plus a user handbook, which every deploy is gated on.
+4. **Show it.** `platform_app_card` with the alias and the `operation_id`
+   the deploy just answered shows the person the deploy they asked for. The
+   card keeps itself up to date until the app is live on the surfaces that
+   draw it, and arrives as ordinary text on the ones that do not.
 5. **Follow it.** `platform_operation` `view=status` until the phase is terminal,
    `view=logs` while it builds, `view=output` for the result. **The live URL is in
    `view=output`**, not in the answer that started the deploy.

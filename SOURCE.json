@@ -2,94 +2,114 @@
   "_comment": "Generated. Every file below is produced from the source named here; packageDigest covers all of them and is what two runs on one source must agree on.",
   "generator": "app-hosting-service/mcp-server/connectorpkg",
   "source": "app-hosting-service/mcp-server/skillset/dibbla-platform",
-  "sourceVersion": "1.0.0",
-  "sourceDigest": "sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9",
-  "packageDigest": "sha256:a577fcdb70d37aa0a55a4e7130e9e8bba76374a71934b4a274efb710c53d0ac4",
+  "sourceVersion": "1.3.18",
+  "sourceDigest": "sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010",
+  "packageDigest": "sha256:45dec5892d38d59a89453a35c071a97edba6700fb7e575b1793b83a1139b5005",
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "digest": "sha256:6e3584811f461ec447624ea9a7d550f68e4881a28989f59c416997c2e735ae3d",
-      "bytes": 1202
+      "digest": "sha256:a29e3f214ae7e01b2fb598389aaac7ebf3b291d1e873a8ec7173fbd40e39fda3",
+      "bytes": 1264
     },
     {
       "path": ".claude-plugin/plugin.json",
-      "digest": "sha256:d2b777c1e8f83a4356e5f31905971d90590b58e187c33463dd1ab62621ba3409",
-      "bytes": 858
+      "digest": "sha256:880e3a034d2a30cad276dd45c9958bf522d695440a0383ee3dbde21ada2a66a7",
+      "bytes": 1166
     },
     {
       "path": ".codex-plugin/plugin.json",
-      "digest": "sha256:0becf2bcef6c96c844b8ca0cc1713b478efc0b79c188fa9bed485ce37fe2fe32",
-      "bytes": 2113
+      "digest": "sha256:c9d19e3cc57863cc80c7aa9a93e6646dfb305edacd4644e45b76b5fc9d8a4253",
+      "bytes": 5107
+    },
+    {
+      "path": ".cursor-plugin/mcp.json",
+      "digest": "sha256:bddc15802b6a52d9215de5ef0efb98ed40a548a161c3e3d96779b1e8b9e974b8",
+      "bytes": 124
+    },
+    {
+      "path": ".cursor-plugin/plugin.json",
+      "digest": "sha256:5175f5e55370968c56d655bb98a8b2bd0bd0df43e1b3ecb458d02e5c7cea02cc",
+      "bytes": 762
     },
     {
       "path": ".mcp.json",
-      "digest": "sha256:38bf7de98cb5a1ee6265eb2094e205fbc9e183247388c376ac7e568e2d71ef34",
-      "bytes": 399
+      "digest": "sha256:f1e469ed12b0518fcf7fa3614a3a54b384623631080509fc6176ab8711cf57f3",
+      "bytes": 455
+    },
+    {
+      "path": "LICENSE",
+      "digest": "sha256:2010c9872f87d6700c271b7d58976c3fc86da163e10ff3502eeb76908202c062",
+      "bytes": 1066
     },
     {
       "path": "README.md",
-      "digest": "sha256:f9de8f557a7aed93cc9fbb62c6aa1cc219bcd7659ef1c0a39219ed0a35cf6d24",
-      "bytes": 2726
+      "digest": "sha256:4ed5a107da391b17c1f6e112cdc3405cd72a7ad3d39023fcb802b13878395acc",
+      "bytes": 4739
     },
     {
       "path": "SETUP.md",
-      "digest": "sha256:2263dc0c996320f632688f3472c2b6ddee8acc8c47703bf125058007907f4c4e",
-      "bytes": 4295
+      "digest": "sha256:9667e4bc8b3f5c85ac28576c3a28458098028e3e72b4d3badf775f3d50eb9753",
+      "bytes": 4736
+    },
+    {
+      "path": "assets/dibbla.png",
+      "digest": "sha256:39dec7e42c634f446d8115978a09d46c842d5d7df9c61e810d4599511374ae97",
+      "bytes": 37236
     },
     {
       "path": "commands/connect.md",
-      "digest": "sha256:e39b81c90f7f207e122026ec49ae1ad3de1c7a38a2ca2d06019f2d3b8693512a",
-      "bytes": 1961
+      "digest": "sha256:9c01cb70fc11843aca1919debfbc54ef0e7a90ce8b76f0b99108db089cb764e7",
+      "bytes": 2160
     },
     {
       "path": "commands/deploy.md",
-      "digest": "sha256:10d4d014edf4b8580059d27c95a340c3188f2c06a01a0427852457d8596e4200",
-      "bytes": 2799
+      "digest": "sha256:c60a6c9cff7bb0e28507efd09b328568831c2451284fcd959fe771e804cea25a",
+      "bytes": 2850
     },
     {
       "path": "skills/dibbla-platform/SKILL.md",
-      "digest": "sha256:d2a32d27ea74463b1ac7fc605f7d536ec5acebee1099ae93f7c8a7d0e775fd27",
-      "bytes": 11983
+      "digest": "sha256:efc207de561b5f407d66dba087e8510961324c1180bfa8b418292faf51c18b3f",
+      "bytes": 19948
     },
     {
       "path": "skills/dibbla-platform/reference/cli-boundary.md",
-      "digest": "sha256:afd7045e4cc85e0718ece9f1ada62b49a7e96ac061aeef1a7de19d219c81fc29",
-      "bytes": 4855
+      "digest": "sha256:7407b7e52490acad6bddd0d837e41c7fe7df53ee0a43d0cdad35948741b7cb2d",
+      "bytes": 4938
     },
     {
       "path": "skills/dibbla-platform/reference/connect.md",
-      "digest": "sha256:ea54b81147cef8f8fb58fce5772047cba70df26c30a030bf17294869b3e3b548",
-      "bytes": 8930
+      "digest": "sha256:da15dc02769d8bdf1f4552eeb0198d00043003b4ae845e920707c14b8a17d50f",
+      "bytes": 10458
     },
     {
       "path": "skills/dibbla-platform/reference/data.md",
-      "digest": "sha256:c21e09e2dab3d73382761863c651f286e1cbfc1f23ff2607635f073741148fb8",
-      "bytes": 4364
+      "digest": "sha256:8bd64fd143e7d69de5ad34e32393cd2735e4b9d8ad38ced5cbbbf8be2ac486c4",
+      "bytes": 10729
     },
     {
       "path": "skills/dibbla-platform/reference/deploy.md",
-      "digest": "sha256:210a4e6fd41a833e2db4b33fc597634bc434f5a945180ba85da128c127a49ae7",
-      "bytes": 7669
+      "digest": "sha256:9be58f1811f3e14050d807395f5fc909e5ae7208d7dd70a128644b4d060485fe",
+      "bytes": 39033
     },
     {
       "path": "skills/dibbla-platform/reference/destructive.md",
-      "digest": "sha256:3ace1fe284691d479082c47f76ed6851a548e66ffe2cfb5d4296c02d0723f597",
-      "bytes": 3259
+      "digest": "sha256:3a5889608d4962fe25399118fbd0217da362c3e53df8cabc965a15035beda5db",
+      "bytes": 3260
     },
     {
       "path": "skills/dibbla-platform/reference/operations.md",
-      "digest": "sha256:68d0cb5f68cc348dd7240f5f46f18cb68772d980893be4eb6cd8596d23dbc3b9",
-      "bytes": 5528
+      "digest": "sha256:3e2268f70de47b903b1e92e74fc667f6b8ed65b5c2c1f072d89754a33e77e697",
+      "bytes": 8489
     },
     {
       "path": "skills/dibbla-platform/reference/workflows.md",
-      "digest": "sha256:afbd15c57725d6317358552d3338525d9d8568febf641b430a82dfca0c8d9e1c",
-      "bytes": 3807
+      "digest": "sha256:23bc2f6b971ab861b440887362321cfe67f34ed0eaa4cd4c6c0a90a2a52e38cb",
+      "bytes": 5273
     },
     {
       "path": "skills/dibbla-setup/SKILL.md",
-      "digest": "sha256:c7baefc9b314bc76c83349f72a7eada0811cb9d071b5e6ef3eddf1f7017dba7d",
-      "bytes": 4655
+      "digest": "sha256:8572678d2e5874cb3ff71a17312144c2fedd94bff14d57550987959cbf8185d7",
+      "bytes": 5096
     }
   ]
 }
