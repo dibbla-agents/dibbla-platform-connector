@@ -7,8 +7,8 @@ description: Set up, connect, troubleshoot or revoke the Dibbla connector (MCP).
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.0.0
-source-digest: sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9
+source-version: 1.3.18
+source-digest: sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 # Setting up the Dibbla connector
@@ -17,19 +17,22 @@ Dibbla hosts applications: their source, deployments, logs, secrets, databases,
 storage buckets, workflows and scheduled checks. This package connects an agent
 to a Dibbla organization over one URL:
 
-    https://mcp.dibbla.com/platform
+    https://mcp.dibbla.com/platform/listed
 
 That is the whole configuration. There is no token to paste, no header to set
 and no API key anywhere in this repository. The endpoint is OAuth-protected: the
 surface you are running in performs the authorization itself, you approve it in
 your browser, and the surface stores the grant.
 
+This is the address the directories list. Running your organization's own
+functions and workflows is not available through this connector.
+
 ## Install it
 
 **Claude Code** — add the plugin from this repository, then run `/dibbla:connect`.
 The browser opens, you approve, and the connection is verified for you.
 
-**Claude Cowork and claude.ai** — add https://mcp.dibbla.com/platform as a
+**Claude Cowork and claude.ai** — add https://mcp.dibbla.com/platform/listed as a
 connector in your account's connector settings and approve there.
 
 **Codex CLI** — add the same URL as a remote MCP server; the browser step runs
@@ -57,11 +60,14 @@ concluding anything else.
 ## One connection is one user in one organization
 
 Every tool acts in the organization the grant was made for and nowhere else.
-Something in another organization is reported as **not found**, never as
-forbidden — so a `NOT_FOUND` for an app you are sure exists is usually the wrong
-organization rather than a typo. `platform_whoami` lists the organizations you
-belong to and marks the granted one; connect the right one instead of trying the
-name again.
+That is the organization your Dibbla session is in when you approve: the
+consent page names it, and if you belong to others it offers **"Not the right
+organization? Switch to:"** before you allow. Something in another organization
+is reported as **not found**, never as forbidden — so a `NOT_FOUND` for an app
+you are sure exists is usually the wrong organization rather than a typo.
+`platform_whoami` lists the organizations you belong to and marks the granted
+one. To move a connection to another organization, disconnect it and connect
+again, switching on the consent page, instead of trying the name again.
 
 ## What this connection can and cannot do
 
@@ -99,4 +105,4 @@ contact@dibbla.com
 
 ---
 
-Connector contract version 1.0.0.
+Connector contract version 1.3.18.

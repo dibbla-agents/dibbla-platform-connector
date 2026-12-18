@@ -30,6 +30,16 @@ import sys
 MANIFEST = "SOURCE.json"
 EXEMPT_DIRS = {".git", ".github"}
 PROVENANCE_MARKER = "DIBBLA-GENERATED"
+# JSON files whose format admits no field beyond its own (OpenAI's .mcp.json
+# and Codex manifest, Cursor's manifest and MCP config): the generator writes
+# no `metadata` into them, so their provenance is their digest and size in
+# SOURCE.json and the package digest, which this script checks for every file.
+NO_METADATA_JSON = {
+    ".mcp.json",
+    ".codex-plugin/plugin.json",
+    ".cursor-plugin/plugin.json",
+    ".cursor-plugin/mcp.json",
+}
 
 
 def digest(data: bytes) -> str:
@@ -101,7 +111,7 @@ def main() -> int:
                     f"{path}: names a different source digest than {MANIFEST}; "
                     "this tree is a mix of two releases"
                 )
-        elif path.endswith(".json") and source_digest and source_digest not in text:
+        elif path.endswith(".json") and path not in NO_METADATA_JSON and source_digest and source_digest not in text:
             problems.append(
                 f"{path}: does not carry {MANIFEST}'s source digest in its metadata; "
                 "this tree is a mix of two releases"

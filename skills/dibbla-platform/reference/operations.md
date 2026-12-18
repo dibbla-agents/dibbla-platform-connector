@@ -2,8 +2,8 @@
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.0.0
-source-digest: sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9
+source-version: 1.3.18
+source-digest: sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -13,10 +13,9 @@ generator: app-hosting-service/mcp-server/connectorpkg
 
 An MCP call is a request and a response. A build takes minutes, a database
 provisioning takes minutes, a workflow run can take much longer, and no call
-holds that open. So the four long-running tools —
-`platform_deployment_start`, `platform_database_provision`,
-`platform_workflow_execute` and `platform_destructive_execute` — return an
-**operation** and stop.
+holds that open. So the long-running tools —
+`platform_deployment_start`, `platform_database_provision` and
+`platform_destructive_execute` — return an **operation** and stop.
 
 An operation is durable. It outlives the call, outlives your session, and
 outlives a reconnect: the same `operation_id` still reads the same work
@@ -31,8 +30,9 @@ thing worth keeping.
   `failed`, `cancelled`), whether it can still be cancelled, bounded progress,
   and once finished either the failure summary or a preview of the result.
 - **`events`** — the event stream oldest-first, one page at a time: lifecycle,
-  node status changes, tool calls, agent steps, usage, errors. Pass
-  `next_cursor` back to continue.
+  node status changes, tool calls, agent steps, usage, errors. Omit
+  `cursor` for the first page — never send it empty or quoted — and pass the
+  `next_cursor` an answer gave back to continue.
 - **`logs`** — the log lines the operation wrote, oldest-first and paged the
   same way. Lines over 2000 characters are clipped.
 - **`output`** — the final output as JSON, in chunks. While the operation is
@@ -47,7 +47,9 @@ Do not poll in a tight loop. These are minutes-long; a handful of checks spaced
 out is the right shape, and between them there is usually something more useful
 to say to the person than "still running".
 
-`platform_operation_cancel` stops one that is still running. It is idempotent:
+`platform_operation_cancel` stops one that is still running — a deploy too,
+while it builds and while it rolls out (it stops within seconds; what it had
+already applied is not rolled back, the next deploy replaces it). It is idempotent:
 cancelling an already-cancelled operation reports `cancelled=false` and changes
 nothing, and an operation that already succeeded or failed cannot be cancelled —
 that answers as a conflict, and its state is never rewritten.
@@ -59,7 +61,7 @@ An operation belonging to another organization is reported as not found.
 Every tool that changes something takes one.
 
 - **Mint a fresh key per intent.** One key means one deploy, one provisioning,
-  one workflow run.
+  one secret request.
 - **Reuse a key only to retry the identical call.** Same key, same arguments →
   the same result, without doing the work twice.
 - **Same key, different arguments → refused.** That is the guard working: it
@@ -113,3 +115,50 @@ for an application — the same thing the nightly schedule starts. It spends the
 organization's model budget, so treat it as an expensive action: ask before you
 start one that nobody requested, and follow it with `platform_apps
 view=maintenance`.
+
+The nightly schedule wakes the agent only when something changed since its
+last run (a new revision, a changed scan finding set, new error signals in
+the logs). A run with status `skipped_unchanged` and code `NOTHING_CHANGED`
+is that check finding nothing: healthy, nothing spent, not a failure. A
+manual run always runs.
+
+## Alerts: where they go, and whether they arrived
+
+Dibbla notifies people when something needs attention — a failing check, a
+maintenance finding or proposal, a new security finding, a failed deploy, a
+pipeline that stopped. Owners and admins get the app alerts by email without
+setting anything up.
+
+- `platform_apps view=notifications` (alias optional) — the subscriptions that
+  reach the person (`personal`) and, for owners and admins, the
+  organization's; the recent events with each delivery's status (`sent`,
+  `pending`, `failed`, `dropped`) and, when one did not arrive, why; and
+  `event_types`, the catalog a subscription picks from.
+- `platform_app_config_update notification={action: add, event_type, …}` —
+  subscribe. A personal subscription is for one app (name its alias) and goes
+  to the person's own email, or Slack with `channel: slack`. An organization
+  subscription (`organization: true`) is for owners and admins, may omit the
+  alias to cover every app, and names its `target`. `min_severity` is the
+  lowest severity delivered: `info`, `attention` (default) or `critical`.
+  Adding one that already exists updates it.
+- `notification={action: test, id}` — sends one real notification now and
+  answers whether it was delivered. Offer it after every add: "is this set up
+  right?" deserves an answer before the next real failure.
+- `notification={action: remove, id}` — stops one.
+
+A notification change is made alone, without other fields in the same call.
+
+### Read every Security scan finding
+
+Use `platform_apps` with `alias` and `view="security_scan"`. The optional `scan`
+object accepts `limit` (1–200, default 50), `min_severity`, `fixable_only`, `kind`
+(`vulnerability` or `secret`), `service` and `deployment_id`. Secrets remain in
+severity/fixable filters; a service filter excludes source secrets.
+Read every page: pass `next_cursor` back as `scan.cursor` until `has_more=false`.
+The cursor retains revision and filters. If `SCAN_CHANGED` occurs, discard the
+collected pages and restart without a cursor; never combine different reports.
+Report status, errors, revision, timestamps and `running` alongside the findings.
+Missing, unavailable, running, partial or failed scans, and older reports with
+`running=false`, are never proof that the running app is clean. Secret findings
+provide only locations/rules, never secret values. This flow only reads scans.
+

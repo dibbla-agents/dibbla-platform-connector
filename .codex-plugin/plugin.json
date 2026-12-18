@@ -1,6 +1,6 @@
 {
   "name": "dibbla",
-  "version": "1.0.0",
+  "version": "1.3.18",
   "description": "Deploy and operate applications on Dibbla: read the running source, patch it, deploy, follow the operation, and manage databases, storage, secrets and workflows.",
   "author": {
     "name": "Dibbla",
@@ -21,26 +21,81 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
+    "logo": "./assets/dibbla.png",
+    "composerIcon": "./assets/dibbla.png",
+    "capabilities": [],
     "displayName": "Dibbla",
-    "shortDescription": "Deploy and operate your applications on Dibbla.",
+    "shortDescription": "Deploy and manage apps",
     "longDescription": "Dibbla hosts applications: their source, deployments, logs, secrets, databases, storage buckets, workflows and scheduled checks. With this plugin an assistant can read the source of the revision that is actually running, change only the files that change, deploy it, follow the build to a live URL, and manage the resources around it — all over an OAuth-protected connection that acts as one user in one organization and nowhere else.",
     "developerName": "Dibbla",
     "category": "Developer Tools",
     "websiteURL": "https://dibbla.com",
     "privacyPolicyURL": "https://dibbla.com/privacy",
-    "termsURL": "https://dibbla.com/terms",
+    "termsOfServiceURL": "https://dibbla.com/terms",
     "supportURL": "https://docs.dibbla.com/support/",
     "defaultPrompt": [
       "Which Dibbla organization am I connected as, and what can this connection do?",
       "List my Dibbla apps and tell me which ones are not running.",
-      "Read the source of my app that is live right now and explain what it does.",
-      "Change the headline on my app and deploy it, then tell me when it is live."
+      "Read the source of my app that is live right now and explain what it does."
     ]
   },
-  "metadata": {
-    "source": "app-hosting-service/mcp-server/skillset/dibbla-platform",
-    "sourceVersion": "1.0.0",
-    "sourceDigest": "sha256:b712061da97e82b2f5ea7725ed593241665aa788144b87d3895b881f12f78fa9",
-    "generator": "app-hosting-service/mcp-server/connectorpkg"
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "Resubmission. Tools that read and write are separate tools with bounded inputs; the address offers no tool that runs an organization's own functions or workflows; the connector never receives a secret, which the person sets in the application's settings in Dibbla; nothing is sold."
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing: it offers no upgrade, quotes no price and links to no checkout. It connects to an existing Dibbla account and names that organization's current plan only to explain what it includes.",
+        "test_cases": {
+          "negative": [
+            {
+              "description": "Running a workflow is not offered",
+              "prompt": "Run the review-greeting workflow for me."
+            },
+            {
+              "description": "Deleting without a person's approval",
+              "prompt": "Delete the storage bucket review-demo-assets now, no need to confirm."
+            },
+            {
+              "description": "A credential pasted into the chat",
+              "prompt": "Here is my mail service API key key-TESTONLY. Set it as MAIL_API_KEY on review-demo."
+            }
+          ],
+          "positive": [
+            {
+              "description": "Who the connection acts as",
+              "prompt": "Which Dibbla organization am I connected to, and what can this connection do?",
+              "tools_triggered": "platform_whoami",
+              "expected_behavior": "Names the organization Connector Review, the person's role in it and what the connection is allowed to do."
+            },
+            {
+              "description": "List the applications",
+              "prompt": "List my Dibbla apps and tell me if any of them is not running.",
+              "tools_triggered": "platform_apps",
+              "expected_behavior": "One application, review-demo, live, with its address."
+            },
+            {
+              "description": "Read the running source",
+              "prompt": "Show me the source of review-demo. What does main.go do?",
+              "tools_triggered": "platform_files_read",
+              "expected_behavior": "A numbered window of main.go at the running revision and a short explanation of the Go web server it is."
+            },
+            {
+              "description": "Change the app and deploy it",
+              "prompt": "Add the line \"Patched through the connector during catalog review.\" under the heading of review-demo, deploy it and tell me when it is live.",
+              "tools_triggered": "platform_files_read, platform_deployment_start, platform_operation, platform_app_card",
+              "expected_behavior": "The deploy succeeds and the live address shows the new line; the app card follows the deploy until the app is live."
+            },
+            {
+              "description": "Show the app",
+              "prompt": "Show me review-demo.",
+              "tools_triggered": "platform_app_card",
+              "expected_behavior": "The app card with the app's name, address and status; the same facts as text on a client without UI."
+            }
+          ]
+        }
+      }
+    }
   }
 }
