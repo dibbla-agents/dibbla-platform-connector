@@ -2,8 +2,8 @@
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.3.21
-source-digest: sha256:3d61b10b84ee0522952ef6ef8beb47ae60e73313145261578ffac1bfd89383a0
+source-version: 1.3.22
+source-digest: sha256:f860ca179fb54f50e826a0431d85c3c357b4ed266333f09064507202ade1b7ae
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -101,4 +101,4 @@ contact@dibbla.com · https://dibbla.com/terms · https://dibbla.com/privacy
 
 ---
 
-Connector contract version 1.3.21.
+Connector contract version 1.3.22.

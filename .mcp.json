@@ -8,6 +8,7 @@
             "client": {
               "mode": "cimd"
             },
+            "resource": "https://mcp.dibbla.com/platform/listed",
             "tokenUrl": "https://auth.dibbla.com/oauth/token",
             "type": "oauth"
           }
