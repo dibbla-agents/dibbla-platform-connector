@@ -2,8 +2,8 @@
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.3.18
-source-digest: sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010
+source-version: 1.3.21
+source-digest: sha256:3d61b10b84ee0522952ef6ef8beb47ae60e73313145261578ffac1bfd89383a0
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -101,7 +101,7 @@ restarts the application itself. If a secret change is supposed to take
 effect now, follow it with `platform_app_restart`.
 
 Non-secret environment variables are a different thing and belong in
-`platform_app_config_update`. That tool refuses a variable whose name or value
+`platform_app_env_update`. That tool refuses a variable whose name or value
 looks like a credential, on purpose — it is not a back door for the same key.
 It also refuses a variable named like one of the application's secrets: the
 environment variable would win at runtime and replace the secret's value, so

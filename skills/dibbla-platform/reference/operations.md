@@ -2,8 +2,8 @@
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.3.18
-source-digest: sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010
+source-version: 1.3.21
+source-digest: sha256:3d61b10b84ee0522952ef6ef8beb47ae60e73313145261578ffac1bfd89383a0
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -134,7 +134,7 @@ setting anything up.
   organization's; the recent events with each delivery's status (`sent`,
   `pending`, `failed`, `dropped`) and, when one did not arrive, why; and
   `event_types`, the catalog a subscription picks from.
-- `platform_app_config_update notification={action: add, event_type, …}` —
+- `platform_app_notification_update notification={action: add, event_type, …}` —
   subscribe. A personal subscription is for one app (name its alias) and goes
   to the person's own email, or Slack with `channel: slack`. An organization
   subscription (`organization: true`) is for owners and admins, may omit the
