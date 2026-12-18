@@ -7,8 +7,8 @@ description: Connect this session to Dibbla and confirm who it is acting as
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.3.18
-source-digest: sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010
+source-version: 1.3.21
+source-digest: sha256:3d61b10b84ee0522952ef6ef8beb47ae60e73313145261578ffac1bfd89383a0
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 Connect the Dibbla connector and verify it, then tell the person plainly what

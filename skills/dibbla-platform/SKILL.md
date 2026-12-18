@@ -1,15 +1,15 @@
 ---
 name: dibbla-platform
 description: Work with a Dibbla organization over the Dibbla connector (MCP) — read the source of a running application, change it, deploy it, follow the operation, show it to the person in the chat, and manage its databases, storage buckets, secrets, workflows and checks. Use this whenever the platform_* tools are present, or when the user asks to look at, change, deploy, show, restart, inspect the logs of, or provision anything for an app hosted on Dibbla. This is the connector skill: it assumes tool calls and no shell.
-version: 1.3.18
+version: 1.3.21
 ---
 
 <!-- DIBBLA-GENERATED
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.3.18
-source-digest: sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010
+source-version: 1.3.21
+source-digest: sha256:3d61b10b84ee0522952ef6ef8beb47ae60e73313145261578ffac1bfd89383a0
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 # Dibbla over the connector
@@ -214,7 +214,7 @@ services:
   why. Afterwards show the result with `platform_app_card`; the sign-in page is
   the app's own address opened while signed out.
 - **Without touching dibbla.yaml**, for a field it does not set:
-  `platform_app_config_update login={"primary_color": "#1A73E8", …}` changes
+  `platform_app_appearance_update login={"primary_color": "#1A73E8", …}` changes
   just the fields given (`""` puts one back to the default) and
   `login_reset=true` puts every field back except those dibbla.yaml sets. Same
   rules: a refusal names each field and why (`field_violations`) and changes
@@ -286,13 +286,26 @@ consent, not breakage.
 <!-- BEGIN generated:tool-table -->
 | Tool | What it is for |
 |---|---|
+| `platform_app_access_update` | Change who can open an application |
+| `platform_app_appearance_update` | Change an application's name, icon or Sign-in appearance |
 | `platform_app_card` | Show the customer their app |
 | `platform_app_checks` | Read an application's checks and what they found |
 | `platform_app_checks_set_enabled` | Enable or disable an application's scheduled checks |
-| `platform_app_config_update` | Update an application's routine configuration |
+| `platform_app_code_source_set` | Choose where an application's code comes from |
+| `platform_app_customer_user_invite` | Invite a customer user to an application |
+| `platform_app_customer_user_remove` | Remove a customer user from the organization |
+| `platform_app_customer_user_revoke` | Take an application away from a customer user |
+| `platform_app_domain_add` | Connect a custom domain to an application |
+| `platform_app_domain_remove` | Disconnect a custom domain from an application |
+| `platform_app_env_update` | Set or remove an application's environment variables |
+| `platform_app_github_mirror_update` | Link, move or stop an application's GitHub mirror |
 | `platform_app_logs` | Read a bounded application log window |
+| `platform_app_maintenance_set` | Turn AI Maintenance on or off for an application |
+| `platform_app_notification_update` | Add, remove or test a notification subscription |
+| `platform_app_resources_update` | Scale an application or change its CPU and memory |
 | `platform_app_restart` | Restart an application or one of its services |
 | `platform_app_run` | Run something against an application now |
+| `platform_app_sign_up_set` | Turn sign-up on or off for an application |
 | `platform_apps` | Read the applications in the granted organization |
 | `platform_catalog` | Read the platform's catalogues of building blocks |
 | `platform_data_sources` | Ask the data sources your organization exposes to agents |

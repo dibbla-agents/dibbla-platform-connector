@@ -2,8 +2,8 @@
 This file is generated from the Dibbla connector skill source. Do not edit it by
 hand: edit the source and regenerate, or your change is gone at the next release.
 source: app-hosting-service/mcp-server/skillset/dibbla-platform
-source-version: 1.3.18
-source-digest: sha256:77115a88c7703eefe995e1fed8e0eccf93ca3e39eaaafa7bb228304361183010
+source-version: 1.3.21
+source-digest: sha256:3d61b10b84ee0522952ef6ef8beb47ae60e73313145261578ffac1bfd89383a0
 generator: app-hosting-service/mcp-server/connectorpkg
 -->
 
@@ -214,7 +214,7 @@ credential; nothing is uploaded, and the answer names the exact `commit_sha`
 being deployed. This is the normal answer in a cloud sandbox that can reach
 GitHub but cannot reach an upload URL. "Linked" is the application's GitHub
 mirror: `platform_apps alias=…` shows it on the `Code:` line, and
-`platform_app_config_update github_mirror={action: link, repo: owner/name}`
+`platform_app_github_mirror_update github_mirror={action: link, repo: owner/name}`
 creates it (owners and admins).
 
 **Where the code lives.** Every deploy — whichever way it came — is a commit in
@@ -228,7 +228,7 @@ back in GitHub, then `github_mirror={action: retry}`.
 
 **When GitHub is the code source.** An owner or admin can make the linked
 GitHub branch the application's code source instead:
-`platform_app_config_update code_source=github` (and `code_source=dibbla` to
+`platform_app_code_source_set code_source=github` (and `code_source=dibbla` to
 switch back; both are recorded in the Audit log). Then each push to that branch
 deploys exactly that commit, through the organization's deployment governance,
 and the deploy history shows the GitHub commit and its author. The `Code:` line
@@ -449,7 +449,7 @@ stateful application is refused — deploy its earlier source instead.
   `OOMKilled`, or an exit code, with the time). A restart is kept after its
   pod is gone, so an app that was killed once and came back still shows it.
   After an out-of-memory kill the overview gives the memory limit, the highest
-  use seen in the last 24 hours and the `platform_app_config_update` call that
+  use seen in the last 24 hours and the `platform_app_resources_update` call that
   raises the limit — that is yours to do, within the plan; no one else needs
   to be asked. Each restart is also an event under `view=notifications`.
 - `platform_apps alias=… view=env` — the application's Variables and Secrets,
@@ -459,7 +459,8 @@ stateful application is refused — deploy its earlier source instead.
   whether the running app has it or needs a restart. Read it before changing a
   variable, and after: "restart needed" means `platform_app_restart` applies
   it. A variable's value is shown; a secret's never is.
-- `platform_app_config_update` — non-secret environment variables by name, and
+- `platform_app_env_update` — non-secret environment variables by name;
+  `platform_app_resources_update` —
   `replicas`, `cpu`, `memory` within the plan. `cpu` and `memory` set the
   limit and a request derived from it (`view=usage` shows both). For independent values use `cpu_request`, `cpu_limit`,
   `memory_request`, and `memory_limit`; do not combine either shorthand with
@@ -488,9 +489,9 @@ identity; use it in every call. Names need not be unique.
 - `platform_apps` shows both: each row is "App name (alias)", or the alias when
   the app has none; with `alias` the answer adds the icon's public address and
   says whether dibbla.yaml sets either.
-- `platform_app_config_update name="Team todo"` sets the name (up to 80
+- `platform_app_appearance_update name="Team todo"` sets the name (up to 80
   characters, one line); `name=""` removes it and the alias is shown again.
-- `platform_app_config_update icon=<base64>` sets the icon. Send the **picture
+- `platform_app_appearance_update icon=<base64>` sets the icon. Send the **picture
   file itself, encoded as base64** — never a path or a URL. PNG, JPEG or WebP,
   at most 1 MB and at least 64 × 64 px; a square 256–512 px PNG is ideal, and
   the platform stores the sizes it shows. **SVG is never accepted**: convert it
@@ -519,7 +520,7 @@ field is optional; an empty one keeps the page's default. Google, Microsoft and 
 - `platform_apps` with `alias` answers it ("Sign-in appearance: …", and
   `login` in the structured answer with `locked_fields`); the app card shows it
   as a line with the colours.
-- `platform_app_config_update login={"primary_color": "#1A73E8",
+- `platform_app_appearance_update login={"primary_color": "#1A73E8",
   "button_style": "pill"}` changes only the fields given; `""` puts one field
   back to the default. `login_reset=true` puts every field back to the default
   except those dibbla.yaml sets, and says which it kept.
@@ -541,7 +542,7 @@ are part of the same Sign-in appearance, under `login.email` — `verify`
 address that already has an account) and `reset` (forgot password), each with
 a `subject` and a `body`.
 
-- `platform_app_config_update login={"email": {"verify": {"subject":
+- `platform_app_appearance_update login={"email": {"verify": {"subject":
   "Welcome to {app_name}", "body": "Confirm your address to get started.\n\n{link}"}}}`
   changes only the parts given; `""` puts a part back to the mail's standard
   words. `login_reset=true` puts the mail texts back too.
@@ -575,7 +576,7 @@ in": every app has an **App type** and **App users**, and one field sets both.
   organization only, Business plan. App users: `everyone_in_the_organization`
   or `teams_and_people`.
 
-Set it with `platform_app_config_update alias=… app_users=anyone_who_signs_in`
+Set it with `platform_app_access_update alias=… app_users=anyone_who_signs_in`
 (with an `idempotency_key`, and no other fields in the same call). The answer
 says what now applies — relay that sentence to the person. `app_type` alone
 changes only the type. `platform_apps` with an `alias` shows both.
@@ -620,18 +621,18 @@ per app.
   existed), when they last signed in, and the addresses invited but not signed in yet.
   Name an `alias` to narrow it to that app; the answer then also says whether
   **Let people sign up** is on for it. Show the person the list.
-- **Let people sign up:** `platform_app_config_update alias=…
+- **Let people sign up:** `platform_app_access_update alias=…
   app_users=anyone_who_signs_in` (with an `idempotency_key`). From then on
   anyone who signs in on that app's sign-in page gets the app as a user and
   becomes a customer user — of that app only. `app_users=invited_people_only`
-  stops new sign-ups; those who signed up keep access. (`sign_up=true|false`
-  still works on an External app already set to its list.)
-- **Invite:** `customer_user_invite=anna@example.com` on the app — access at
+  stops new sign-ups; those who signed up keep access. (`platform_app_sign_up_set`
+  `sign_up=true|false` works on an External app already set to its list.)
+- **Invite:** `platform_app_customer_user_invite customer_user_invite=anna@example.com` on the app — access at
   once for someone with a Dibbla account, otherwise on their first sign-in. The
   same field gives an existing customer user one more app.
-- **Take an app away:** `customer_user_revoke=anna@example.com` on that app (a
+- **Take an app away:** `platform_app_customer_user_revoke customer_user_revoke=anna@example.com` on that app (a
   pending invitation to it is withdrawn). They keep their other apps.
-- **Remove a customer user:** `customer_user_remove=anna@example.com` — every
+- **Remove a customer user:** `platform_app_customer_user_remove customer_user_remove=anna@example.com` — every
   app and invitation in the organization goes; their Dibbla account is kept and
   they can be invited again. Confirm with the person first.
 - One change per call; these fields are made without the other fields.
@@ -647,7 +648,7 @@ per app.
 "Put it on www.example.com", "connect my domain": a custom domain is a property
 of the application, so it lives on the apps tools and has no tool of its own.
 
-1. **Connect:** `platform_app_config_update alias=… domain_add=www.example.com`
+1. **Connect:** `platform_app_domain_add alias=… domain_add=www.example.com`
    (with an `idempotency_key`). The answer carries the **one DNS record** the
    customer creates at their registrar — Type `CNAME`, Host `www`, Target
    `cname.dibbla.com` — plus the full record line. Relay it verbatim; registrars
@@ -675,7 +676,7 @@ of the application, so it lives on the apps tools and has no tool of its own.
    hostname is **parked**, not deleted: as long as the CNAME still points at
    the platform, visitors see Dibbla's "This site isn't connected" page rather
    than an error from the edge, and `view=domains` shows it with status
-   `disconnected`. `domain_add` of the same hostname (to this or another of
+   `disconnected`. `platform_app_domain_add` of the same hostname (to this or another of
    the organization's applications) connects it again at once, without a new
    certificate. The platform releases a parked hostname when the CNAME no
    longer points here, or 30 days after disconnecting — whichever comes
